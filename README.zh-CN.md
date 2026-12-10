@@ -11,13 +11,6 @@
 
 > **Muse 空间模板。**把这个仓库交给 Muse，它就能帮你建成一个托管的日志空间——自动保存、每天同步，不用你跑服务器。不想用空间？一条命令，自己把页面跑起来。
 
-## 预览
-
-<p align="center">
-  <img src="docs/screenshot-overview.jpg" width="300" alt="空间总览——页头、同步状态和统计">
-  <img src="docs/screenshot-projects.jpg" width="300" alt="项目卡片">
-</p>
-
 ## 这是什么
 
 每天装工具、注册网站，过一周就忘了：那个仓库是干嘛的、本机到底能不能跑、注册用的是哪个邮箱。
@@ -97,9 +90,6 @@ install-registration-log/
 ├── LICENSE             # MIT
 ├── .gitignore
 ├── .env.example        # 占位文件 — 不需要任何环境变量
-├── docs/
-│   ├── screenshot-overview.jpg   # 空间总览（页头、同步、统计）
-│   └── screenshot-projects.jpg   # 项目卡片
 └── src/
     ├── index.html      # 页面结构
     ├── styles.css      # 响应式样式（手机优先，支持深色模式）

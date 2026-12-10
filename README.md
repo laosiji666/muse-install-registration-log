@@ -11,13 +11,6 @@
 
 > **A Muse Space template.** Give this repo to Muse and it builds you a hosted log — saved, synced daily, no server to run. Prefer to run it yourself? One command and the page is up on your machine.
 
-## Screenshots
-
-<p align="center">
-  <img src="docs/screenshot-overview.jpg" width="300" alt="Space overview — header, sync status and stats">
-  <img src="docs/screenshot-projects.jpg" width="300" alt="Project entries">
-</p>
-
 ## What it is
 
 You install tools and sign up for services every day. A week later you can't remember what that repo does, whether it runs on your machine, or which email you used to register.
@@ -97,9 +90,6 @@ install-registration-log/
 ├── LICENSE             # MIT
 ├── .gitignore
 ├── .env.example        # placeholder only — no variables are required
-├── docs/
-│   ├── screenshot-overview.jpg   # space overview (header, sync, stats)
-│   └── screenshot-projects.jpg   # project entries
 └── src/
     ├── index.html      # page shell
     ├── styles.css      # responsive styles (mobile-first, dark mode aware)
