@@ -26,7 +26,7 @@ This repo is a template for a Muse Space. You don't run anything yourself:
 
 1. Paste this repo link into your Muse chat:
    `https://github.com/laosiji666/install-registration-log`
-2. Ask Muse to build the log as a space — it sets up the page, the saved state, and a daily auto-sync at 23:03, plus a manual "Sync today" button.
+2. Ask Muse to build the log as a space — it sets up the page, the saved state, a daily auto-sync at 23:03, a manual "Sync today" button, and a "Share it · one-script install" section showing the GitHub link and the install command.
 3. Ask Muse to make this a standing rule: whenever it installs a Git project or registers a website for you, it records it in this space immediately — don't wait for the daily sync. That is what keeps the log current without you having to ask each time.
 4. After that, whenever you install a project or register a site through Muse, it goes into the space right away. That is the real-time sync; the 23:03 run is the safety net for anything you did outside the chat.
 
