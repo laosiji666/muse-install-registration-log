@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Install & Registration Log — a daily log of the Git projects you install and the websites you register. / 安装与注册日志：每天装了什么 Git 项目、注册了什么网站，都记在这里。">
+  <title>Install &amp; Registration Log · 安装与注册日志</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-text">
+        <h1 data-i18n="app.title">安装与注册日志</h1>
+        <p class="subtitle" data-i18n="app.subtitle">每天装了什么 Git 项目、注册了什么网站，都记在这里。</p>
+      </div>
+      <button id="langBtn" class="lang-btn" type="button" title="Switch to English">EN</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Stats -->
+    <section class="stats" aria-label="stats">
+      <div class="stat">
+        <div class="stat-num" id="statTodayProjects">0</div>
+        <div class="stat-label" data-i18n="stats.todayProjects">今天装的项目</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" id="statWorks">0</div>
+        <div class="stat-label" data-i18n="stats.worksOnMachine">其中本机能用</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" id="statTodayRegs">0</div>
+        <div class="stat-label" data-i18n="stats.todayRegs">今天注册 / 开通</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" id="statTotal">0</div>
+        <div class="stat-label" id="statTotalLabel">累计</div>
+        <div class="stat-sub" id="statTotalSub"></div>
+      </div>
+    </section>
+
+    <!-- Sync status -->
+    <div class="sync-bar">
+      <span class="dot" aria-hidden="true"></span>
+      <span id="syncText">每天 23:03 自动同步</span>
+      <span id="syncLast"></span>
+      <button id="syncBtn" class="btn btn-small" type="button">立即同步</button>
+    </div>
+
+    <!-- Toolbar -->
+    <div class="toolbar">
+      <input id="searchInput" class="search" type="search" placeholder="搜索项目或网站…" autocomplete="off">
+      <div class="filters" id="filters" role="group" aria-label="filters"></div>
+      <div class="actions">
+        <button id="addProjectBtn" class="btn btn-primary" type="button">+ <span data-i18n="actions.addProject">记一个项目</span></button>
+        <button id="addRegBtn" class="btn" type="button">+ <span data-i18n="actions.addRegistration">记一次注册</span></button>
+        <button id="exportJsonBtn" class="btn btn-ghost" type="button" data-i18n="actions.exportJson">导出 JSON</button>
+        <button id="exportMdBtn" class="btn btn-ghost" type="button" data-i18n="actions.exportMd">导出 Markdown</button>
+      </div>
+    </div>
+
+    <!-- Entries, grouped by date -->
+    <div id="entriesRoot"></div>
+
+    <div id="emptyState" class="empty" hidden>
+      <h2 data-i18n="empty.title">这里还没有记录</h2>
+      <p data-i18n="empty.body">点右上角“记一个项目”或“记一次注册”，把今天装的、注册的记下来。</p>
+    </div>
+
+    <footer class="app-footer">
+      <p data-i18n="footer.note">密码不写在这个页面里，只记存放位置；查密码走保管库。数据只存在你的浏览器里（localStorage），不会上传到任何地方。</p>
+      <p>
+        <a href="https://github.com/laosiji666/install-registration-log" target="_blank" rel="noopener">GitHub · laosiji666/install-registration-log</a>
+        · MIT License
+      </p>
+    </footer>
+  </main>
+
+  <!-- Add / edit modal -->
+  <div id="modalBackdrop" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <h2 id="modalTitle"></h2>
+      <form id="entryForm">
+        <input type="hidden" id="fId">
+        <input type="hidden" id="fType">
+        <div class="field">
+          <label for="fDate" data-i18n="form.date">日期</label>
+          <input id="fDate" type="date" required>
+        </div>
+        <div id="projectFields">
+          <div class="field">
+            <label for="fName" data-i18n="form.name">项目 / 仓库名</label>
+            <input id="fName" type="text" data-i18n-ph="form.namePh" placeholder="例如：example-project">
+          </div>
+          <div class="field">
+            <label for="fWhat" data-i18n="form.what">作用（它是干什么的）</label>
+            <textarea id="fWhat" data-i18n-ph="form.whatPh" placeholder="一句话说明这个项目是干什么的"></textarea>
+          </div>
+          <div class="field">
+            <label for="fPurpose" data-i18n="form.purpose">用途 / 用来做什么</label>
+            <textarea id="fPurpose" data-i18n-ph="form.purposePh" placeholder="你拿它来解决什么问题"></textarea>
+          </div>
+          <div class="field">
+            <label for="fUsage" data-i18n="form.usage">用法（怎么用）</label>
+            <textarea id="fUsage" data-i18n-ph="form.usagePh" placeholder="怎么安装、怎么运行、常用命令"></textarea>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="fMachine" data-i18n="form.machineStatus">本机是否能用</label>
+              <select id="fMachine">
+                <option value="works" data-i18n="machine.works">本机能用</option>
+                <option value="limited" data-i18n="machine.limited">能用但受限</option>
+                <option value="broken" data-i18n="machine.broken">本机用不了</option>
+                <option value="unverified" data-i18n="machine.unverified">未验证</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fFree" data-i18n="form.freeStatus">是否免费</label>
+              <select id="fFree">
+                <option value="free" data-i18n="free.free">免费</option>
+                <option value="free-tier" data-i18n="free.freeTier">免费版</option>
+                <option value="paid" data-i18n="free.paid">付费</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="fMachineReason" data-i18n="form.machineReason">本机状态说明</label>
+            <textarea id="fMachineReason" data-i18n-ph="form.machineReasonPh" placeholder="为什么能用 / 为什么受限 / 为什么用不了"></textarea>
+          </div>
+          <div class="field">
+            <label for="fFreeNote" data-i18n="form.freeNote">费用说明</label>
+            <textarea id="fFreeNote" data-i18n-ph="form.freeNotePh" placeholder="免费版够不够用、哪里要付费"></textarea>
+          </div>
+          <div class="field">
+            <label for="fLocation" data-i18n="form.location">装在哪里</label>
+            <input id="fLocation" type="text" data-i18n-ph="form.locationPh" placeholder="例如：~/workspace/example-project">
+          </div>
+        </div>
+        <div id="regFields" hidden>
+          <div class="field">
+            <label for="fSite" data-i18n="form.site">网站</label>
+            <input id="fSite" type="text" data-i18n-ph="form.sitePh" placeholder="例如：example.com">
+          </div>
+          <div class="field">
+            <label for="fAccount" data-i18n="form.account">账号</label>
+            <input id="fAccount" type="text" data-i18n-ph="form.accountPh" placeholder="例如：user@example.com">
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="fStatus" data-i18n="form.status">状态</label>
+              <select id="fStatus">
+                <option value="active" data-i18n="reg.active">已开通</option>
+                <option value="pending" data-i18n="reg.pending">待审核</option>
+                <option value="closed" data-i18n="reg.closed">已关闭</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fCred" data-i18n="form.credLocation">密码存放在哪里</label>
+              <input id="fCred" type="text" data-i18n-ph="form.credLocationPh" placeholder="例如：已存保管库（只写存放位置，不写密码本身）">
+              <div class="hint" data-i18n="footer.note">密码不写在这个页面里，只记存放位置；查密码走保管库。数据只存在你的浏览器里（localStorage），不会上传到任何地方。</div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn" id="cancelBtn" data-i18n="actions.cancel">取消</button>
+          <button type="submit" class="btn btn-primary" data-i18n="actions.save">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="seed.js"></script>
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
