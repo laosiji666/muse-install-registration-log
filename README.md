@@ -9,6 +9,8 @@
   <img src="https://img.shields.io/badge/status-stable-brightgreen" alt="status: stable">
 </p>
 
+> **A Muse Space template.** Hand this repo to your Muse and it builds the log as a hosted space — saved state, daily auto-sync, and a manual "Sync today" button. Or run the static page yourself with one script.
+
 A daily log for the Git projects you install and the websites you register — what each project does, how to use it, whether it works on this machine, and whether it is free. One page, no server, no build step, no account.
 
 ## Quick start — one script
