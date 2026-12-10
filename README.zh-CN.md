@@ -1,4 +1,4 @@
-# 安装与注册日志
+# Muse 安装与注册日志
 
 <p align="center">简体中文 | <a href="README.md">English</a></p>
 
@@ -10,6 +10,13 @@
 </p>
 
 > **Muse 空间模板。**把这个仓库交给 Muse，它就能帮你建成一个托管的日志空间——自动保存、每天同步，不用你跑服务器。不想用空间？一条命令，自己把页面跑起来。
+
+## 预览
+
+<p align="center">
+  <img src="docs/screenshot-overview.jpg" width="300" alt="空间总览——页头、同步状态和统计">
+  <img src="docs/screenshot-projects.jpg" width="300" alt="项目卡片">
+</p>
 
 ## 这是什么
 
@@ -26,7 +33,7 @@
 
 1. 把仓库链接粘贴到 Muse 对话里：
    `https://github.com/laosiji666/install-registration-log`
-2. 让 Muse 按这个仓库建一个日志空间——它会把页面、保存状态、每天 23:03 自动同步、“同步今天”按钮，还有“安装与使用”栏目（显示 GitHub 链接和安装命令）都配好。
+2. 让 Muse 按这个仓库建一个日志空间——它会把页面、保存状态、每天 23:03 自动同步和“同步今天”按钮都配好。
 3. 让 Muse 把这条记成固定规则：以后凡是经它装的项目、注册的网站，装完立刻写进这个空间，不用等每天同步。这样你就不用每次都提醒它，日志自己就能跟上。
 4. 之后凡是经 Muse 装的项目、注册的网站，都会立刻进空间，这就是实时同步；23:03 那次是兜底，负责你在外面自己装的、没经过它的。
 
@@ -90,6 +97,9 @@ install-registration-log/
 ├── LICENSE             # MIT
 ├── .gitignore
 ├── .env.example        # 占位文件 — 不需要任何环境变量
+├── docs/
+│   ├── screenshot-overview.jpg   # 空间总览（页头、同步、统计）
+│   └── screenshot-projects.jpg   # 项目卡片
 └── src/
     ├── index.html      # 页面结构
     ├── styles.css      # 响应式样式（手机优先，支持深色模式）

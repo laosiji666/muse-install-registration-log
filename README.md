@@ -1,4 +1,4 @@
-# Install & Registration Log
+# Muse Install & Registration Log
 
 <p align="center"><a href="README.zh-CN.md">简体中文</a> | English</p>
 
@@ -10,6 +10,13 @@
 </p>
 
 > **A Muse Space template.** Give this repo to Muse and it builds you a hosted log — saved, synced daily, no server to run. Prefer to run it yourself? One command and the page is up on your machine.
+
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshot-overview.jpg" width="300" alt="Space overview — header, sync status and stats">
+  <img src="docs/screenshot-projects.jpg" width="300" alt="Project entries">
+</p>
 
 ## What it is
 
@@ -26,7 +33,7 @@ This repo is a template for a Muse Space. You don't run anything yourself:
 
 1. Paste this repo link into your Muse chat:
    `https://github.com/laosiji666/install-registration-log`
-2. Ask Muse to build the log as a space — it sets up the page, the saved state, a daily auto-sync at 23:03, a manual "Sync today" button, and an "Install & Use" section showing the GitHub link and the install command.
+2. Ask Muse to build the log as a space — it sets up the page, the saved state, a daily auto-sync at 23:03, and a manual "Sync today" button.
 3. Ask Muse to make this a standing rule: whenever it installs a Git project or registers a website for you, it records it in this space immediately — don't wait for the daily sync. That is what keeps the log current without you having to ask each time.
 4. After that, whenever you install a project or register a site through Muse, it goes into the space right away. That is the real-time sync; the 23:03 run is the safety net for anything you did outside the chat.
 
@@ -90,6 +97,9 @@ install-registration-log/
 ├── LICENSE             # MIT
 ├── .gitignore
 ├── .env.example        # placeholder only — no variables are required
+├── docs/
+│   ├── screenshot-overview.jpg   # space overview (header, sync, stats)
+│   └── screenshot-projects.jpg   # project entries
 └── src/
     ├── index.html      # page shell
     ├── styles.css      # responsive styles (mobile-first, dark mode aware)
