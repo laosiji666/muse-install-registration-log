@@ -25,7 +25,7 @@ This is a small log that answers those questions at a glance. It tracks two thin
 This repo is a template for a Muse Space. You don't run anything yourself:
 
 1. Paste this repo link into your Muse chat:
-   `https://github.com/laosiji666/install-registration-log`
+   `https://github.com/laosiji666/muse-install-registration-log`
 2. Ask Muse to build the log as a space — it sets up the page, the saved state, a daily auto-sync at 23:03, and a manual "Sync today" button.
 3. Ask Muse to make this a standing rule: whenever it installs a Git project or registers a website for you, it records it in this space immediately — don't wait for the daily sync. That is what keeps the log current without you having to ask each time.
 4. After that, whenever you install a project or register a site through Muse, it goes into the space right away. That is the real-time sync; the 23:03 run is the safety net for anything you did outside the chat.
@@ -35,12 +35,12 @@ This repo is a template for a Muse Space. You don't run anything yourself:
 No build step, no dependencies, no account. One command:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/laosiji666/install-registration-log/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/laosiji666/muse-install-registration-log/main/install.sh | bash
 ```
 
 Then open the URL it prints (usually `http://localhost:8080/`).
 
-The script downloads the app into `~/.local/share/install-registration-log`, serves it with `python3`, `node`, or `bun` (whichever you have), and prints the address. Re-running it is safe — it updates the copy and only starts a server if one is not already running.
+The script downloads the app into `~/.local/share/muse-install-registration-log`, serves it with `python3`, `node`, or `bun` (whichever you have), and prints the address. Re-running it is safe — it updates the copy and only starts a server if one is not already running.
 
 ```bash
 # Options
@@ -83,7 +83,7 @@ Your data lives only in your browser's `localStorage`. Nothing is uploaded anywh
 ## Project structure
 
 ```
-install-registration-log/
+muse-install-registration-log/
 ├── install.sh          # one-script installer (clone/download + serve)
 ├── README.md           # this file (English)
 ├── README.zh-CN.md     # Chinese version

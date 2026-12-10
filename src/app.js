@@ -341,7 +341,7 @@
   }
 
   function exportJson() {
-    download('install-registration-log-' + todayLocal() + '.json',
+    download('muse-install-registration-log-' + todayLocal() + '.json',
       JSON.stringify(entries, null, 2), 'application/json');
   }
 
@@ -373,7 +373,7 @@
         lines.push('');
       });
     });
-    download('install-registration-log-' + todayLocal() + '.md',
+    download('muse-install-registration-log-' + todayLocal() + '.md',
       lines.join('\n'), 'text/markdown;charset=utf-8');
   }
 

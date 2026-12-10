@@ -25,7 +25,7 @@
 这个仓库是给 Muse 用的空间模板，不用你自己跑任何东西：
 
 1. 把仓库链接粘贴到 Muse 对话里：
-   `https://github.com/laosiji666/install-registration-log`
+   `https://github.com/laosiji666/muse-install-registration-log`
 2. 让 Muse 按这个仓库建一个日志空间——它会把页面、保存状态、每天 23:03 自动同步和“同步今天”按钮都配好。
 3. 让 Muse 把这条记成固定规则：以后凡是经它装的项目、注册的网站，装完立刻写进这个空间，不用等每天同步。这样你就不用每次都提醒它，日志自己就能跟上。
 4. 之后凡是经 Muse 装的项目、注册的网站，都会立刻进空间，这就是实时同步；23:03 那次是兜底，负责你在外面自己装的、没经过它的。
@@ -35,12 +35,12 @@
 不用构建、不用依赖、不用注册账号。一条命令：
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/laosiji666/install-registration-log/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/laosiji666/muse-install-registration-log/main/install.sh | bash
 ```
 
 然后打开它打印出来的地址（一般是 `http://localhost:8080/`）。
 
-这个脚本会把应用放到 `~/.local/share/install-registration-log`，用你机器上有的 `python3`、`node` 或 `bun` 把它跑起来，再把地址打印出来。重复跑也没事：有更新就更新，没跑服务才启动。
+这个脚本会把应用放到 `~/.local/share/muse-install-registration-log`，用你机器上有的 `python3`、`node` 或 `bun` 把它跑起来，再把地址打印出来。重复跑也没事：有更新就更新，没跑服务才启动。
 
 ```bash
 # 选项
@@ -83,7 +83,7 @@ python3 -m http.server 8080 --directory src
 ## 目录结构
 
 ```
-install-registration-log/
+muse-install-registration-log/
 ├── install.sh          # 一键安装脚本（下载 + 启动服务）
 ├── README.md           # 英文版
 ├── README.zh-CN.md     # 中文版（本文件）

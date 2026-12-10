@@ -2,13 +2,13 @@
 # Install & Registration Log — one-script installer.
 #
 # Run it straight from GitHub (no clone needed):
-#   curl -fsSL https://raw.githubusercontent.com/laosiji666/install-registration-log/main/install.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/laosiji666/muse-install-registration-log/main/install.sh | bash
 #
 # Or from a local checkout:
 #   ./install.sh
 #
 # What it does:
-#   1. Gets the app into $INSTALL_DIR (default ~/.local/share/install-registration-log)
+#   1. Gets the app into $INSTALL_DIR (default ~/.local/share/muse-install-registration-log)
 #      — clones it with git if available, otherwise downloads the tarball.
 #      (If you run it from a checkout that already has src/index.html,
 #      it just serves that checkout.)
@@ -21,14 +21,14 @@
 # tokens are ever stored by this app.
 #
 # Options (environment variables):
-#   INSTALL_DIR   where the app lives (default ~/.local/share/install-registration-log)
+#   INSTALL_DIR   where the app lives (default ~/.local/share/muse-install-registration-log)
 #   PORT          port to serve on (default 8080; the next free port is used if busy)
 #   BRANCH        git branch / tarball branch (default main)
 set -euo pipefail
 
-REPO="laosiji666/install-registration-log"
+REPO="laosiji666/muse-install-registration-log"
 BRANCH="${BRANCH:-main}"
-INSTALL_DIR="${INSTALL_DIR:-$HOME/.local/share/install-registration-log}"
+INSTALL_DIR="${INSTALL_DIR:-$HOME/.local/share/muse-install-registration-log}"
 PORT="${PORT:-8080}"
 
 log() { printf '%s\n' "$*"; }
@@ -89,7 +89,7 @@ fi
 [ -f "$APP_DIR/src/index.html" ] || die "src/index.html not found in $APP_DIR"
 
 # The PID file lives next to the app actually being served.
-PID_FILE="$APP_DIR/.install-registration-log.pid"
+PID_FILE="$APP_DIR/.muse-install-registration-log.pid"
 
 # Is our server already running? If so, print its URL and exit.
 if [ -f "$PID_FILE" ]; then
