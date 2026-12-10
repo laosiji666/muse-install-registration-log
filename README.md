@@ -1,6 +1,13 @@
-[中文](README.zh-CN.md)
-
 # Install & Registration Log
+
+<p align="center"><a href="README.zh-CN.md">简体中文</a> | English</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/license-MIT-green" alt="license: MIT">
+  <img src="https://img.shields.io/badge/dependencies-zero-blue" alt="dependencies: zero">
+  <img src="https://img.shields.io/badge/build%20step-none-lightgrey" alt="build step: none">
+  <img src="https://img.shields.io/badge/status-stable-brightgreen" alt="status: stable">
+</p>
 
 A daily log for the Git projects you install and the websites you register — what each project does, how to use it, whether it works on this machine, and whether it is free. One page, no server, no build step, no account.
 

@@ -1,6 +1,13 @@
-[English](README.md)
-
 # 安装与注册日志
+
+<p align="center">简体中文 | <a href="README.md">English</a></p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/license-MIT-green" alt="license: MIT">
+  <img src="https://img.shields.io/badge/dependencies-zero-blue" alt="dependencies: zero">
+  <img src="https://img.shields.io/badge/build%20step-none-lightgrey" alt="build step: none">
+  <img src="https://img.shields.io/badge/status-stable-brightgreen" alt="status: stable">
+</p>
 
 每天装了什么 Git 项目、注册了什么网站，都记在这里：项目是干什么的、怎么用、本机能不能用、免不免费，一页写清。不用服务器，不用构建，不用注册账号。
 
